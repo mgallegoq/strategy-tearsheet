@@ -1,13 +1,17 @@
 README.md
 pyproject.toml
 src/qdtear/__init__.py
+src/qdtear/benchmark.py
 src/qdtear/drawdowns.py
 src/qdtear/metrics.py
+src/qdtear/plots.py
 src/qdtear.egg-info/PKG-INFO
 src/qdtear.egg-info/SOURCES.txt
 src/qdtear.egg-info/dependency_links.txt
 src/qdtear.egg-info/entry_points.txt
 src/qdtear.egg-info/requires.txt
 src/qdtear.egg-info/top_level.txt
+tests/test_benchmark.py
 tests/test_drawdowns.py
 tests/test_metrics.py
+tests/test_plots.py
