@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Example Strategy Tear Sheet</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            color: #222;
+            background: #fff;
+        }
+
+        h1, h2 {
+            color: #111;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .section {
+            margin-top: 35px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 12px;
+            font-size: 14px;
+        }
+
+        th, td {
+            border-bottom: 1px solid #ddd;
+            padding: 8px 10px;
+            text-align: left;
+        }
+
+        th {
+            background: #f5f5f5;
+        }
+
+        .metric-table {
+            max-width: 650px;
+        }
+
+        .figure {
+            margin-top: 18px;
+            margin-bottom: 24px;
+        }
+
+        .figure img {
+            max-width: 100%;
+            border: 1px solid #ddd;
+        }
+
+        .footer {
+            margin-top: 50px;
+            color: #777;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Example Strategy Tear Sheet</h1>
+
+    <div class="subtitle">
+        Generated on 2026-06-21 12:49
+        
+        · Benchmark: Example Benchmark
+        
+    </div>
+
+    <div class="section">
+        <h2>Summary Metrics</h2>
+
+        <table class="metric-table">
+            <thead>
+                <tr>
+                    <th>Metric</th>
+                    <th>Value</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+                <tr>
+                    <td>Total return</td>
+                    <td>4.46%</td>
+                </tr>
+                
+                <tr>
+                    <td>Annualized return</td>
+                    <td>295.19%</td>
+                </tr>
+                
+                <tr>
+                    <td>Annualized volatility</td>
+                    <td>30.13%</td>
+                </tr>
+                
+                <tr>
+                    <td>Sharpe ratio</td>
+                    <td>4.70</td>
+                </tr>
+                
+                <tr>
+                    <td>Sortino ratio</td>
+                    <td>9.38</td>
+                </tr>
+                
+                <tr>
+                    <td>Calmar ratio</td>
+                    <td>147.59</td>
+                </tr>
+                
+                <tr>
+                    <td>Max drawdown</td>
+                    <td>-2.00%</td>
+                </tr>
+                
+                <tr>
+                    <td>Hit ratio</td>
+                    <td>62.50%</td>
+                </tr>
+                
+                <tr>
+                    <td>Skewness</td>
+                    <td>-0.10</td>
+                </tr>
+                
+                <tr>
+                    <td>Excess kurtosis</td>
+                    <td>-1.48</td>
+                </tr>
+                
+            </tbody>
+        </table>
+    </div>
+
+    
+    <div class="section">
+        <h2>Benchmark Comparison</h2>
+
+        <table class="metric-table">
+            <thead>
+                <tr>
+                    <th>Metric</th>
+                    <th>Value</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+                <tr>
+                    <td>Excess return</td>
+                    <td>227.49%</td>
+                </tr>
+                
+                <tr>
+                    <td>Alpha</td>
+                    <td>64.94%</td>
+                </tr>
+                
+                <tr>
+                    <td>Beta</td>
+                    <td>1.43</td>
+                </tr>
+                
+                <tr>
+                    <td>Correlation</td>
+                    <td>0.97</td>
+                </tr>
+                
+                <tr>
+                    <td>Tracking error</td>
+                    <td>11.79%</td>
+                </tr>
+                
+                <tr>
+                    <td>Information ratio</td>
+                    <td>7.48</td>
+                </tr>
+                
+                <tr>
+                    <td>Up capture</td>
+                    <td>1.73x</td>
+                </tr>
+                
+                <tr>
+                    <td>Down capture</td>
+                    <td>1.29x</td>
+                </tr>
+                
+            </tbody>
+        </table>
+    </div>
+    
+
+    <div class="section">
+        <h2>Cumulative Returns</h2>
+        <div class="figure">
+            <img src="example_tearsheet_assets/cumulative_returns.png" alt="Cumulative returns">
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Drawdowns</h2>
+        <div class="figure">
+            <img src="example_tearsheet_assets/drawdowns.png" alt="Drawdowns">
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Worst Drawdowns</h2>
+
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Start date</th>
+                    <th>Valley date</th>
+                    <th>Recovery date</th>
+                    <th>Max drawdown</th>
+                    <th>Duration periods</th>
+                    <th>Duration days</th>
+                    <th>Recovered</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+                <tr>
+                    <td>2024-01-01</td>
+                    <td>2024-01-02</td>
+                    <td>2024-01-03</td>
+                    <td>-2.00%</td>
+                    <td>2</td>
+                    <td>2</td>
+                    <td>Yes</td>
+                </tr>
+                
+                <tr>
+                    <td>2024-01-06</td>
+                    <td>2024-01-07</td>
+                    <td>2024-01-08</td>
+                    <td>-1.50%</td>
+                    <td>2</td>
+                    <td>2</td>
+                    <td>Yes</td>
+                </tr>
+                
+                <tr>
+                    <td>2024-01-03</td>
+                    <td>2024-01-04</td>
+                    <td>2024-01-05</td>
+                    <td>-1.00%</td>
+                    <td>2</td>
+                    <td>2</td>
+                    <td>Yes</td>
+                </tr>
+                
+            </tbody>
+        </table>
+        
+    </div>
+
+    <div class="footer">
+        Generated by qdtear.
+    </div>
+
+</body>
+</html>
