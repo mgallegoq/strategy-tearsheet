@@ -1,0 +1,10 @@
+numpy
+polars
+matplotlib
+jinja2
+typer
+rich
+
+[dev]
+pytest
+ruff

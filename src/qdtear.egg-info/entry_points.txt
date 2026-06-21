@@ -1,0 +1,2 @@
+[console_scripts]
+qdtear = qdtear.cli:app

@@ -1,0 +1,15 @@
+Metadata-Version: 2.4
+Name: qdtear
+Version: 0.1.0
+Summary: Strategy tear-sheet generator for returns, risk, drawdowns, and benchmark comparison.
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: numpy
+Requires-Dist: polars
+Requires-Dist: matplotlib
+Requires-Dist: jinja2
+Requires-Dist: typer
+Requires-Dist: rich
+Provides-Extra: dev
+Requires-Dist: pytest; extra == "dev"
+Requires-Dist: ruff; extra == "dev"

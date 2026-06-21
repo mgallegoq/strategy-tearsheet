@@ -1,0 +1,29 @@
+[project]
+name = "qdtear"
+version = "0.1.0"
+description = "Strategy tear-sheet generator for returns, risk, drawdowns, and benchmark comparison."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "polars",
+    "matplotlib",
+    "jinja2",
+    "typer",
+    "rich",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "ruff",
+]
+
+[project.scripts]
+qdtear = "qdtear.cli:app"
+
+[tool.ruff]
+line-length = 88
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
