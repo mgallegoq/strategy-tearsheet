@@ -16,7 +16,7 @@ from qdtear.benchmark import benchmark_summary
 from qdtear.drawdowns import top_drawdowns
 from qdtear.metrics import summary_metrics
 from qdtear.plots import plot_cumulative_returns, plot_drawdowns
-
+from qdtear.returns import normalize_returns
 
 HTML_TEMPLATE = """
 <!DOCTYPE html>
@@ -352,6 +352,10 @@ def create_tearsheet(
     date_col: str = "date",
     strategy_return_col: str = "return",
     benchmark_return_col: str = "return",
+    strategy_value_col: str | None = None,
+    benchmark_value_col: str | None = None,
+    strategy_input_kind: str = "returns",
+    benchmark_input_kind: str = "returns",
     strategy_name: str = "Strategy",
     benchmark_name: str = "Benchmark",
     periods_per_year: int = 252,
@@ -361,48 +365,32 @@ def create_tearsheet(
     """
     Generate an HTML strategy tear sheet.
 
-    Parameters
-    ----------
-    strategy_df:
-        DataFrame containing strategy dates and returns.
-
-    output_path:
-        Path where the HTML report will be written.
-
-    benchmark_df:
-        Optional DataFrame containing benchmark dates and returns.
-
-    date_col:
-        Name of the date column.
-
-    strategy_return_col:
-        Name of the strategy return column.
-
-    benchmark_return_col:
-        Name of the benchmark return column.
-
-    strategy_name:
-        Display name of the strategy.
-
-    benchmark_name:
-        Display name of the benchmark.
-
-    periods_per_year:
-        Number of return periods per year.
-
-    risk_free_rate:
-        Annualized risk-free rate.
-
-    n_drawdowns:
-        Number of worst drawdown periods shown in the report.
-
-    Returns
-    -------
-    Path
-        Path to the generated HTML report.
+    Strategy and benchmark inputs may contain either returns, equity values, or
+    prices. Internally, all inputs are normalized to simple returns.
     """
     output_path = Path(output_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
+
+    strategy_value_col = strategy_value_col or strategy_return_col
+    benchmark_value_col = benchmark_value_col or benchmark_return_col
+
+    normalized_strategy = normalize_returns(
+        df=strategy_df,
+        date_col=date_col,
+        value_col=strategy_value_col,
+        input_kind=strategy_input_kind,
+        output_col="return",
+    )
+
+    normalized_benchmark = None
+    if benchmark_df is not None:
+        normalized_benchmark = normalize_returns(
+            df=benchmark_df,
+            date_col=date_col,
+            value_col=benchmark_value_col,
+            input_kind=benchmark_input_kind,
+            output_col="return",
+        )
 
     assets_dir = output_path.parent / f"{output_path.stem}_assets"
     assets_dir.mkdir(parents=True, exist_ok=True)
@@ -411,48 +399,48 @@ def create_tearsheet(
     drawdowns_path = assets_dir / "drawdowns.png"
 
     plot_cumulative_returns(
-        strategy_df=strategy_df,
-        benchmark_df=benchmark_df,
+        strategy_df=normalized_strategy,
+        benchmark_df=normalized_benchmark,
         output_path=cumulative_returns_path,
-        date_col=date_col,
-        strategy_return_col=strategy_return_col,
-        benchmark_return_col=benchmark_return_col,
+        date_col="date",
+        strategy_return_col="return",
+        benchmark_return_col="return",
         strategy_name=strategy_name,
         benchmark_name=benchmark_name,
     )
 
     plot_drawdowns(
-        strategy_df=strategy_df,
+        strategy_df=normalized_strategy,
         output_path=drawdowns_path,
-        date_col=date_col,
-        return_col=strategy_return_col,
+        date_col="date",
+        return_col="return",
         strategy_name=strategy_name,
     )
 
     strategy_metrics = summary_metrics(
-        strategy_df[strategy_return_col],
+        normalized_strategy["return"],
         periods_per_year=periods_per_year,
         risk_free_rate=risk_free_rate,
     )
 
     benchmark_metrics = None
 
-    if benchmark_df is not None:
+    if normalized_benchmark is not None:
         benchmark_metrics = benchmark_summary(
-            strategy_df=strategy_df,
-            benchmark_df=benchmark_df,
-            date_col=date_col,
-            strategy_return_col=strategy_return_col,
-            benchmark_return_col=benchmark_return_col,
+            strategy_df=normalized_strategy,
+            benchmark_df=normalized_benchmark,
+            date_col="date",
+            strategy_return_col="return",
+            benchmark_return_col="return",
             periods_per_year=periods_per_year,
             risk_free_rate=risk_free_rate,
         )
 
     worst_drawdowns = top_drawdowns(
-        df=strategy_df,
+        df=normalized_strategy,
         n=n_drawdowns,
-        date_col=date_col,
-        return_col=strategy_return_col,
+        date_col="date",
+        return_col="return",
         initial_value=1.0,
     )
 
@@ -460,7 +448,7 @@ def create_tearsheet(
 
     html = template.render(
         strategy_name=strategy_name,
-        benchmark_name=benchmark_name if benchmark_df is not None else None,
+        benchmark_name=benchmark_name if normalized_benchmark is not None else None,
         generated_at=datetime.now().strftime("%Y-%m-%d %H:%M"),
         strategy_metrics=_metric_rows(strategy_metrics),
         benchmark_metrics=None

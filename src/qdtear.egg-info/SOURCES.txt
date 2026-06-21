@@ -7,6 +7,7 @@ src/qdtear/drawdowns.py
 src/qdtear/metrics.py
 src/qdtear/plots.py
 src/qdtear/report.py
+src/qdtear/returns.py
 src/qdtear.egg-info/PKG-INFO
 src/qdtear.egg-info/SOURCES.txt
 src/qdtear.egg-info/dependency_links.txt
@@ -19,3 +20,4 @@ tests/test_drawdowns.py
 tests/test_metrics.py
 tests/test_plots.py
 tests/test_report.py
+tests/test_returns.py

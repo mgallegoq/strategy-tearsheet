@@ -55,7 +55,7 @@ def report(
         typer.Option(
             "--strategy",
             "-s",
-            help="Path to the strategy return file.",
+            help="Path to the strategy input file.",
         ),
     ],
     output: Annotated[
@@ -71,7 +71,7 @@ def report(
         typer.Option(
             "--benchmark",
             "-b",
-            help="Optional path to the benchmark return file.",
+            help="Optional path to the benchmark input file.",
         ),
     ] = None,
     date_col: Annotated[
@@ -85,16 +85,44 @@ def report(
         str,
         typer.Option(
             "--strategy-return-col",
-            help="Name of the strategy return column.",
+            help="Backward-compatible name of the strategy return column.",
         ),
     ] = "return",
     benchmark_return_col: Annotated[
         str,
         typer.Option(
             "--benchmark-return-col",
-            help="Name of the benchmark return column.",
+            help="Backward-compatible name of the benchmark return column.",
         ),
     ] = "return",
+    strategy_value_col: Annotated[
+        str | None,
+        typer.Option(
+            "--strategy-value-col",
+            help="Name of the strategy value column. Defaults to --strategy-return-col.",
+        ),
+    ] = None,
+    benchmark_value_col: Annotated[
+        str | None,
+        typer.Option(
+            "--benchmark-value-col",
+            help="Name of the benchmark value column. Defaults to --benchmark-return-col.",
+        ),
+    ] = None,
+    strategy_input_kind: Annotated[
+        str,
+        typer.Option(
+            "--strategy-input-kind",
+            help="Strategy input type: returns, return, equity, or price.",
+        ),
+    ] = "returns",
+    benchmark_input_kind: Annotated[
+        str,
+        typer.Option(
+            "--benchmark-input-kind",
+            help="Benchmark input type: returns, return, equity, or price.",
+        ),
+    ] = "returns",
     strategy_name: Annotated[
         str,
         typer.Option(
@@ -147,6 +175,10 @@ def report(
         date_col=date_col,
         strategy_return_col=strategy_return_col,
         benchmark_return_col=benchmark_return_col,
+        strategy_value_col=strategy_value_col,
+        benchmark_value_col=benchmark_value_col,
+        strategy_input_kind=strategy_input_kind,
+        benchmark_input_kind=benchmark_input_kind,
         strategy_name=strategy_name,
         benchmark_name=benchmark_name,
         periods_per_year=periods_per_year,
