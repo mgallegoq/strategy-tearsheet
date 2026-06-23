@@ -43,9 +43,7 @@ def read_returns(path: Path) -> pl.DataFrame:
     if suffix == ".csv":
         return pl.read_csv(path, try_parse_dates=True)
 
-    raise ValueError(
-        "Unsupported file format. Expected a .csv or .parquet file."
-    )
+    raise ValueError("Unsupported file format. Expected a .csv or .parquet file.")
 
 
 @app.command()
@@ -85,14 +83,14 @@ def report(
         str,
         typer.Option(
             "--strategy-return-col",
-            help="Backward-compatible name of the strategy return column.",
+            help="Name of the strategy return column.",
         ),
     ] = "return",
     benchmark_return_col: Annotated[
         str,
         typer.Option(
             "--benchmark-return-col",
-            help="Backward-compatible name of the benchmark return column.",
+            help="Name of the benchmark return column.",
         ),
     ] = "return",
     strategy_value_col: Annotated[
@@ -187,3 +185,7 @@ def report(
     )
 
     print(f"[green]Created tear sheet:[/green] {output_path}")
+
+
+if __name__ == "__main__":
+    app()
